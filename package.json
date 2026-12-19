@@ -17,10 +17,10 @@
     "test:generated": "node tools/smoke-generated.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.6",
-    "@types/node": "26.6.6",
-    "tsdown": "0.23.7",
-    "tsx": "4.23.15",
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "26.6.12",
+    "tsdown": "0.23.10",
+    "tsx": "4.23.16",
     "typescript": "7.0.2"
   }
 }
