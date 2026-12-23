@@ -13,7 +13,6 @@
   "integrations": {
     "openrouter": false,
     "kody": false,
-    "supermemory": false,
     "blacksmith": false
   },
   "githubOwner": "personal",

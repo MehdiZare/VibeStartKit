@@ -26,7 +26,7 @@ Ask for the desired product and specify any choices you already know. The agent 
 - web-saas or ai-worker preset.
 - Coding clients that should receive the skills and configuration.
 - Vercel/Render configuration, or explicit none.
-- OpenRouter, Kody, Supermemory and Blacksmith choices.
+- OpenRouter, Kody and Blacksmith choices.
 - Optional CLI tools and MCP servers.
 - Whether dependency installation and hook activation should run.
 

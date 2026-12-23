@@ -13,6 +13,6 @@ This is a starting fragment to adapt, not an instruction file to install unchang
 - Merge authorization:
 - Deployment authorization and live acceptance:
 - Optional MCP services and explicitly selected project/workspace:
-- Optional memory service and owner-configured project namespace:
+- Optional project memory location (for example, `.agents/memory/`):
 
 Keep issue-closure and pr-ownership available as reusable procedures. Preserve the user's current request and existing authorization. Do not infer approval to merge, deploy, spend or change accounts from the presence of a skill or tool.

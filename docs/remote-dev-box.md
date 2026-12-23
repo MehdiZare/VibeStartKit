@@ -13,7 +13,7 @@ The scripts are in [remote-dev-box/](../remote-dev-box/):
 | [bootstrap.sh](../remote-dev-box/bootstrap.sh) | Server, as `dev` | Installs Claude Code and OpenCode, signs in to GitHub, clones your repo, installs its dependencies |
 | [update.sh](../remote-dev-box/update.sh) | Server, as `dev` | Upgrades OS packages and the agents and tools to their latest stable releases |
 | [oc-remote](../remote-dev-box/oc-remote) | Laptop | Attaches to OpenCode, Claude Code or a shell in one tmux session on the server; opens the OpenCode web UI through an SSH tunnel |
-| [sync-agent-config.sh](../remote-dev-box/sync-agent-config.sh) | Laptop | Copies your Claude Code and OpenCode instructions and skills, plus OpenCode and Supermemory credentials, to the server (Claude Code still needs `/login` there) |
+| [sync-agent-config.sh](../remote-dev-box/sync-agent-config.sh) | Laptop | Copies your Claude Code and OpenCode instructions and skills, plus OpenCode credentials, to the server (Claude Code still needs `/login` there) |
 | [dev-box.sh](../remote-dev-box/dev-box.sh) | Laptop | Parks the server (snapshot, then delete) to stop billing, and brings it back |
 | [Taskfile.yml](../remote-dev-box/Taskfile.yml) | Laptop | Wraps all of the above as `task remote:<name>` commands |
 
@@ -167,9 +167,9 @@ clones into; set `REPO_DIR=src/<name>` if the two differ.
   connection in the Code tab's new-session picker.
 - **Your config:** `sync-agent-config.sh` copies OpenCode's `AGENTS.md`, config, skills and
   commands, its stored credentials (`opencode auth export | opencode auth import` over SSH,
-  never printed), Claude Code's `CLAUDE.md` and skills, and Supermemory plugin credentials
-  when present. All of it lands owner-only. It does not copy Claude's `settings.json`, whose
-  hooks may use macOS paths; install Claude plugins on the server with
+  never printed), and Claude Code's `CLAUDE.md` and skills. All of it lands owner-only. It
+  does not copy Claude's `settings.json`, whose hooks may use macOS paths; install Claude
+  plugins on the server with
   `claude plugin marketplace add` and `claude plugin install`.
 - One git worktree per task keeps agents from editing the same checkout.
 

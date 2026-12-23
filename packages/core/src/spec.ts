@@ -20,7 +20,7 @@ export const toolIds = [
   "fnm",
   "pyenv",
 ] as const;
-export const mcpIds = ["supabase", "render", "vercel", "supermemory"] as const;
+export const mcpIds = ["supabase", "render", "vercel"] as const;
 
 export const projectSpec = z.strictObject({
   schemaVersion: z.literal(1),
@@ -41,7 +41,6 @@ export const projectSpec = z.strictObject({
   integrations: z.strictObject({
     openrouter: z.boolean(),
     kody: z.boolean(),
-    supermemory: z.boolean(),
     blacksmith: z.boolean(),
   }),
   githubOwner: z.enum(["personal", "organization", "none"]),
@@ -56,6 +55,35 @@ export const projectSpec = z.strictObject({
   setup: z.strictObject({ installDependencies: z.boolean(), installHooks: z.boolean() }),
 });
 export type ProjectSpec = z.infer<typeof projectSpec>;
+
+// Supermemory was a choice in earlier checkouts, so saved plans still record it. Key order matters:
+// the plan digest covers the serialized specification.
+export const savedSpec = projectSpec.extend({
+  integrations: z.strictObject({
+    openrouter: z.boolean(),
+    kody: z.boolean(),
+    supermemory: z.boolean().optional(),
+    blacksmith: z.boolean(),
+  }),
+  mcp: projectSpec.shape.mcp.extend({ servers: z.array(z.enum([...mcpIds, "supermemory"])) }),
+});
+
+export function currentSpec(saved: z.infer<typeof savedSpec>): ProjectSpec {
+  const { supermemory: _retired, ...integrations } = saved.integrations;
+  const servers = saved.mcp.servers.filter((id) => id !== "supermemory");
+  return { ...saved, integrations, mcp: { ...saved.mcp, servers } };
+}
+
+// A specification that declined the retired choice still means the same thing. One that enabled it
+// fails validation instead of losing a selection silently.
+function withoutDeclinedChoice(input: unknown): unknown {
+  const saved = savedSpec.safeParse(input);
+  return saved.success &&
+    saved.data.integrations.supermemory === false &&
+    !saved.data.mcp.servers.includes("supermemory")
+    ? currentSpec(saved.data)
+    : input;
+}
 export type AgentId = ProjectSpec["agents"][number];
 export type ToolId = ProjectSpec["tools"][number];
 export type Files = Record<string, string>;
@@ -72,7 +100,7 @@ export class SetupError extends Error {
 }
 
 export function parseSpec(input: unknown): ProjectSpec {
-  const parsed = projectSpec.safeParse(input);
+  const parsed = projectSpec.safeParse(withoutDeclinedChoice(input));
   if (!parsed.success)
     throw new SetupError(
       "needs_input",
@@ -102,11 +130,6 @@ export function parseSpec(input: unknown): ProjectSpec {
       field: "mcp.supabaseProjectRef",
       message: "Choose the Supabase project before configuring its MCP connection.",
     });
-  if (spec.mcp.servers.includes("supermemory") && !spec.integrations.supermemory)
-    errors.push({
-      field: "integrations.supermemory",
-      message: "Enable Supermemory when selecting its MCP server.",
-    });
   for (const field of ["agents", "tools"] as const)
     if (new Set(spec[field]).size !== spec[field].length)
       errors.push({ field, message: "Selections must not contain duplicates." });
@@ -133,7 +156,7 @@ export function exampleSpec(preset: "web-saas" | "ai-worker" = "web-saas"): Proj
     preset,
     agents: ["codex"],
     deployment: { web: "vercel", worker: preset === "ai-worker" ? "render" : "none" },
-    integrations: { openrouter: false, kody: false, supermemory: false, blacksmith: false },
+    integrations: { openrouter: false, kody: false, blacksmith: false },
     githubOwner: "personal",
     tools: [],
     mcp: { servers: [] },

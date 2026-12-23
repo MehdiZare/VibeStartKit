@@ -54,8 +54,8 @@ const questions = [
   },
   {
     field: "integrations",
-    question: "Which optional model, review, memory and CI integrations do you want?",
-    choices: ["openrouter", "kody", "supermemory", "blacksmith"],
+    question: "Which optional model, review and CI integrations do you want?",
+    choices: ["openrouter", "kody", "blacksmith"],
   },
   {
     field: "tools",
@@ -139,7 +139,7 @@ async function interactive(): Promise<ProjectSpec> {
       if (!["yes", "no"].includes(answer)) throw new SetupError("needs_input", "Answer yes or no.");
       return answer === "yes";
     };
-    for (const integration of ["openrouter", "kody", "supermemory", "blacksmith"] as const)
+    for (const integration of ["openrouter", "kody", "blacksmith"] as const)
       spec.integrations[integration] = await yes(`Configure ${integration}?`);
     const tools = await ask("Additional CLI tools, comma-separated; use none to skip", "none");
     spec.tools =

@@ -11,7 +11,7 @@ Twelve detailed guides for setting up and improving an AI coding workflow. Start
 | 5 | [Delegate coding work](05-delegate-to-ai-coding-agents.md) | Give a worker an inspectable brief and role boundary |
 | 6 | [Worktrees and exact handoffs](06-worktrees-and-exact-handoffs.md) | Preserve ownership, revisions and evidence between sessions |
 | 7 | [OpenRouter and OpenCode](07-openrouter-opencode-model-selection.md) | Plan a controlled model/provider evaluation |
-| 8 | [Supermemory and project context](08-supermemory-project-context.md) | Understand capture, recall and destination scope |
+| 8 | [Project memory in the repository](08-project-memory-in-the-repository.md) | Decide what to record, where it belongs and how to check it |
 | 9 | [Kody and PR ownership](09-kody-pr-review-and-comment-ownership.md) | Account for findings and every comment with evidence |
 | 10 | [CLI tools and Blacksmith CI](10-cli-tools-blacksmith-ci.md) | Connect checks, runner choices and the current revision |
 | 11 | [Render, Vercel and Supabase](11-render-vercel-supabase-delivery.md) | Keep merge, deployment and live acceptance visible |

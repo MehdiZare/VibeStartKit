@@ -54,7 +54,7 @@ New plans check current npm releases by default. --offline deliberately selects 
 
 Choose the tools needed for the project. Node-based CLIs are installed as project development dependencies and run through pnpm exec. Selected native tools use an existing Homebrew installation or produce an explicit manual setup step on another system.
 
-Optional tools and integrations cover Claude Code, Codex, OpenCode, Kody/Kodus, OpenRouter, Supermemory, GitHub CLI, rg, jq, Blacksmith, Render, Vercel, Supabase and Temporal. These products have different setup paths: a GitHub App, a provider login and a local binary are separate things.
+Optional tools and integrations cover Claude Code, Codex, OpenCode, Kody/Kodus, OpenRouter, GitHub CLI, rg, jq, Blacksmith, Render, Vercel, Supabase and Temporal. These products have different setup paths: a GitHub App, a provider login and a local binary are separate things.
 
 Lefthook provides fast staged formatting checks before commit and type/test checks before push. CI runs the complete project gate. The setup verifies hook activation as well as writing configuration.
 

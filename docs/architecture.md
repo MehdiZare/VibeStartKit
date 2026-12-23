@@ -152,13 +152,12 @@ The requested tools do not all have the same installation path:
 | Coding clients | Prepare the chosen client and install project-local skills | Authentication and actual skill discovery |
 | OpenCode / OpenRouter | Configure the selected client with credential references and model-selection guidance | Provider connection and selected model; any inference is a separate task |
 | Kody | Explain the GitHub App/repository integration and optionally install the separate Kodus CLI | App authorization and an actual review invocation |
-| Supermemory | Prepare the chosen plugin/MCP setup and explicit destination mapping | Account authorization, scope and verified destination |
 | Blacksmith | Generate an eligible organization's runner configuration | Organization integration and a successful actual CI run |
 | Render / Vercel | Install selected CLIs and generate relevant configuration | Login, target account/project and any separately requested deployment |
 | Supabase | Install a supported CLI and prepare local project/application configuration | Local runtime or selected hosted project and appropriate credentials |
 | MCP services | Generate the selected client's supported configuration through an adapter | Authentication, scope and visible tools in that client |
 
-Offer these choices as bundles the agent can explain, such as core development, coding/review, memory and cloud delivery. Install the chosen components rather than every product named in the learning series.
+Offer these choices as bundles the agent can explain, such as core development, coding/review and cloud delivery. Install the chosen components rather than every product named in the learning series.
 
 Generation can include selected dependency/tool installation and hook activation in the same approved plan. Authentication, cloud provisioning and production deployment have different prerequisites and completion evidence; a login requirement should produce an actionable pending state.
 

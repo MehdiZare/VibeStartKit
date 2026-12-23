@@ -2,11 +2,10 @@
 # Copy your laptop's Claude Code and OpenCode config to the dev box over SSH.
 # Run on the laptop; safe to repeat. Guide: docs/remote-dev-box.md.
 #
-# Copies instructions, skills and commands, the config files that hold keys
-# (supermemory.json/.jsonc, opencode.json with its MCP headers), and OpenCode's
-# stored credentials via `opencode auth export | opencode auth import` (OpenCode
-# v2 no longer reads auth.json). Everything lands owner-only (go-rwx) and no
-# secret is printed.
+# Copies instructions, skills and commands, the config files that can hold keys
+# (opencode.json/.jsonc with their MCP headers), and OpenCode's stored credentials
+# via `opencode auth export | opencode auth import` (OpenCode v2 no longer reads
+# auth.json). Everything lands owner-only (go-rwx) and no secret is printed.
 # Claude Code's settings.json and credentials are NOT copied: its hooks use macOS
 # paths, and its sign-in lives in the macOS keychain. Install plugins and run
 # /login in Claude on the box instead (see the guide).
@@ -39,8 +38,7 @@ copy() {
 ssh "$HOST" 'mkdir -p ~/.config/opencode ~/.local/share/opencode ~/.claude && chmod 700 ~/.config/opencode ~/.local/share/opencode ~/.claude'
 
 echo "OpenCode config"
-for item in AGENTS.md opencode.json opencode.jsonc tui.jsonc cli.json \
-    supermemory.json supermemory.jsonc skills command commands; do
+for item in AGENTS.md opencode.json opencode.jsonc tui.jsonc cli.json skills command commands; do
   copy "$HOME/.config/opencode/$item" .config/opencode
 done
 echo "OpenCode credentials"
@@ -56,11 +54,6 @@ fi
 echo "Claude Code instructions and skills"
 copy "$HOME/.claude/CLAUDE.md" .claude
 copy "$HOME/.claude/skills" .claude
-
-echo "Supermemory plugin credentials (Claude Code, OpenCode, shared config)"
-for item in credentials.json settings.json; do copy "$HOME/.supermemory-claude/$item" .supermemory-claude; done
-copy "$HOME/.supermemory-opencode/credentials.json" .supermemory-opencode
-for item in config.json credentials.json agent-instructions.md; do copy "$HOME/.supermemory/$item" .supermemory; done
 
 # Flag laptop-only paths that came along, so they can be fixed on the box.
 ssh "$HOST" 'grep -lI "/Users/" ~/.config/opencode/*.json* ~/.config/opencode/AGENTS.md ~/.claude/CLAUDE.md \
