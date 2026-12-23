@@ -55,7 +55,6 @@ VibeStartKit is provided "as is", without warranty of any kind, under the
 | Cursor | AI code editor and agent | [cursor.com](https://cursor.com) |
 | Kody (Kodus) | AI code review | [kodus.io](https://kodus.io) |
 | OpenRouter | Model routing across providers | [openrouter.ai](https://openrouter.ai) |
-| Supermemory | Memory for AI agents | [supermemory.ai](https://supermemory.ai) |
 | Blacksmith | CI runners for GitHub Actions | [blacksmith.sh](https://www.blacksmith.sh) |
 | Render | Hosting for services and workers | [render.com](https://render.com) |
 | Vercel | Frontend hosting | [vercel.com](https://vercel.com) |

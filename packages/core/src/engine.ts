@@ -18,11 +18,12 @@ import { basename, delimiter, dirname, isAbsolute, join, relative, resolve, sep 
 import { promisify } from "node:util";
 import * as z from "zod";
 import {
+  currentSpec,
   type Files,
   type ProjectSpec,
   parseSpec,
-  projectSpec,
   SetupError,
+  savedSpec,
   type Versions,
 } from "./spec.js";
 import { checkVersions } from "./versions.js";
@@ -40,7 +41,7 @@ const planSchema = z.strictObject({
   kitVersion: z.literal("0.2.0"),
   planId: z.string(),
   target: z.string(),
-  spec: projectSpec,
+  spec: savedSpec,
   versions: z.record(z.string(), z.string()),
   versionSource: z.enum(["registry", "tested-snapshot"]),
   files: z.record(z.string(), z.string()),
@@ -49,7 +50,7 @@ const planSchema = z.strictObject({
     z.strictObject({ id: z.string(), instruction: z.string(), url: z.string().optional() }),
   ),
 });
-export type Plan = z.infer<typeof planSchema>;
+export type Plan = Omit<z.infer<typeof planSchema>, "spec"> & { spec: ProjectSpec };
 const execFileAsync = promisify(execFile);
 export type ActionResult = {
   id: string;
@@ -278,13 +279,6 @@ export function pendingSteps(spec: ProjectSpec): Plan["pending"] {
         "Authorize Kody for the intended GitHub repository and verify a review; the optional Kodus CLI is a separate selection.",
       url: "https://github.com/kodustech/kodus-ai",
     });
-  if (spec.integrations.supermemory)
-    pending.push({
-      id: "supermemory",
-      instruction:
-        "Authorize the selected Supermemory space and verify the save destination; do not assume all client defaults match.",
-      url: "https://supermemory.ai/docs/supermemory-mcp/setup",
-    });
   if (spec.integrations.blacksmith)
     pending.push({
       id: "blacksmith",
@@ -350,9 +344,9 @@ export function readPlan(input: unknown): Plan {
       "changed_plan",
       "The plan changed; generate a new plan before applying it.",
     );
-  parseSpec(base.spec);
-  checkVersions(base.spec, base.versions);
-  return result.data;
+  const spec = parseSpec(currentSpec(base.spec));
+  checkVersions(spec, base.versions);
+  return { ...result.data, spec };
 }
 
 export async function readState(target: string): Promise<RunState | undefined> {

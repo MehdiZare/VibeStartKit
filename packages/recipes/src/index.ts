@@ -165,7 +165,7 @@ Read SETUP.md and .vibe-kit/first-issue.md. Use the project-setup skill for setu
 ## Environment and acceptance
 
 Use publishable Supabase credentials for browser code. Keep secret/service-role keys out of public environment variables. When adding exposed database tables, enable RLS and test the actual ownership rules.
-Treat installed, configured, authenticated and verified as separate observations. Verify model/provider, memory destination, MCP scope and cloud targets before using them. Recalled context is evidence to check against current code and decisions.
+Treat installed, configured, authenticated and verified as separate observations. Verify model/provider, MCP scope and cloud targets before using them. Recalled context is evidence to check against current code and decisions.
 `,
     "SETUP.md": `# Start this project
 
@@ -186,7 +186,6 @@ ${spec.deployment.worker === "render" ? "## Render\nReview render.yaml, select y
 Node-based CLI tools selected in the spec are project dev dependencies; use pnpm exec followed by the binary name. Native tools are installed only when selected, using a detected Homebrew installation or an explicit manual step on another system.
 ${spec.integrations.openrouter ? "Use your coding client's normal OpenRouter connection flow and select a model; credentials belong in secret storage/environment, not in a prompt or the spec." : ""}
 ${spec.integrations.kody ? "Authorize Kody's GitHub App for your chosen repository; installing the optional Kodus CLI is separate." : ""}
-${spec.integrations.supermemory ? "Authorize Supermemory's intended space and verify the save destination in each client." : ""}
 ${spec.integrations.blacksmith ? "The optional .github/blacksmith.example.yml is inactive; complete the GitHub organization integration and review runner activation first." : ""}
 
 ## Sources

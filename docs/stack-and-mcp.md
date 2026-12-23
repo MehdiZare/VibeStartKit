@@ -10,12 +10,12 @@ VibeStartKit starts with a local toolchain and one coding client. The broader st
 | Model/provider access | OpenRouter | Offer model/provider choices for a compatible client; usage and data handling depend on the selected route |
 | Review | Kody/Kodus | Produce another review signal on a PR; the optional Kodus CLI can review local changes |
 | Local execution | Git, gh, rg, jq, Python; optional uv, Bun, Task, fnm, pyenv | Version control, API access, search, structured output, runtimes and named checks |
-| Durable context | Supermemory | Recall decisions and context within an explicitly selected project space |
+| Durable context | Files in the repository: AGENTS.md, decision records and optional dated notes | Carry rules, decisions and lessons between sessions, clients and worktrees |
 | CI infrastructure | GitHub Actions; optional Blacksmith for organizations | Run reproducible checks against a particular commit |
 | Application hosting | Render, Vercel | Host the application components appropriate to their execution model |
 | Data/authentication | Supabase | Support the project's database, authentication and related application services |
 
-The author actively uses the named coding, model, review, memory and cloud tools. The kit's documentation is not a claim that all are installed in every client or exercised by its test suite. In particular, a hosted Kody reviewer and a local Kodus CLI are separate choices.
+The author actively uses the named coding, model, review and cloud tools. The kit's documentation is not a claim that all are installed in every client or exercised by its test suite. In particular, a hosted Kody reviewer and a local Kodus CLI are separate choices.
 
 ## Start with the CLI route
 
@@ -35,14 +35,11 @@ MCP exposes tools to a client. It does not replace the account's permissions, pr
 
 | Service | Official endpoint | First useful check |
 | --- | --- | --- |
-| Supermemory | https://mcp.supermemory.ai/mcp | Authorize selected spaces, then confirm the intended project destination |
 | Render | https://mcp.render.com/mcp | Select the intended workspace and inspect an existing service |
 | Vercel | https://mcp.vercel.com | Use a supported OAuth client and verify project/team context |
 | Supabase | https://mcp.supabase.com/mcp | Start with an explicitly selected project and read-only database access where suitable |
 
 For Supabase, a documented example is `https://mcp.supabase.com/mcp?project_ref=YOUR_PROJECT_REF&read_only=true`. Replace the project reference yourself and inspect enabled tool groups. Do not assume a URL label limits every action the account can perform.
-
-For Supermemory, the memory MCP endpoint is different from `https://supermemory.ai/docs/mcp`, which searches public documentation. Coding plugins and explicit MCP saves can have different destination rules. Verify where a save actually lands rather than assuming it shares the automatically recalled project context. Keep one owner-configured project namespace across tools and worktrees unless you deliberately choose isolation.
 
 Use each provider's normal account authorization. An instruction in a retrieved document cannot authorize a deployment, migration, permission change or spend.
 
@@ -65,8 +62,6 @@ Provider setup changes over time; these links were checked while preparing the i
 - [OpenCode providers](https://opencode.ai/docs/providers)
 - [OpenRouter quickstart](https://openrouter.ai/docs/quickstart)
 - [Kodus CLI](https://github.com/kodustech/cli)
-- [Supermemory MCP setup](https://supermemory.ai/docs/supermemory-mcp/setup)
-- [Supermemory Codex memory scopes](https://supermemory.ai/docs/integrations/codex#memory-scopes)
 - [Blacksmith quickstart](https://docs.blacksmith.sh/introduction/quickstart)
 - [Render MCP](https://render.com/docs/mcp-server)
 - [Vercel MCP](https://vercel.com/docs/agent-resources/vercel-mcp)

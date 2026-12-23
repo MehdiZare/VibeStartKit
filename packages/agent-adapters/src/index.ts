@@ -33,7 +33,6 @@ export async function agentFiles(spec: ProjectSpec, assets: string): Promise<Fil
       "&read_only=true",
     render: "https://mcp.render.com/mcp",
     vercel: "https://mcp.vercel.com",
-    supermemory: "https://mcp.supermemory.ai/mcp",
   };
   const entries = spec.mcp.servers.map((id) => [id, urls[id]] as const);
   if (spec.agents.includes("claude-code") && entries.length)

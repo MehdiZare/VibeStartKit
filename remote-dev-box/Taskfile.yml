@@ -49,7 +49,7 @@ tasks:
       - HOST={{.REMOTE_HOST | default "dev-box"}} "{{.DIR}}/oc-remote" claude-ssh
 
   sync:
-    desc: Copy agent config, skills and OpenCode/Supermemory credentials to the dev box
+    desc: Copy agent config, skills and OpenCode credentials to the dev box
     cmds:
       - HOST={{.REMOTE_HOST | default "dev-box"}} "{{.DIR}}/sync-agent-config.sh"
 

@@ -16,7 +16,6 @@
     {"id":"cursor","category":"agents","executables":["cursor-agent","agent"],"purpose":"Cursor agent in the terminal","docs":"https://cursor.com/docs/cli/overview"},
     {"id":"kody","category":"review","executables":["kodus"],"purpose":"Kodus PR review and optional local review CLI","docs":"https://github.com/kodustech/cli"},
     {"id":"openrouter","category":"models","executables":[],"purpose":"Model/provider access; inference can incur usage charges","docs":"https://openrouter.ai/docs/quickstart"},
-    {"id":"supermemory","category":"memory","executables":[],"purpose":"Optional durable context with explicit project scope","docs":"https://supermemory.ai/docs/"},
     {"id":"blacksmith","category":"cloud","executables":["blacksmith"],"purpose":"Optional GitHub Actions runner infrastructure","docs":"https://docs.blacksmith.sh/"},
     {"id":"render","category":"cloud","executables":["render"],"purpose":"Application services, workers and operational inspection","docs":"https://render.com/docs/cli"},
     {"id":"vercel","category":"cloud","executables":["vercel"],"purpose":"Web projects, previews and deployments","docs":"https://vercel.com/docs/cli"},

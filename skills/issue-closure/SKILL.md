@@ -20,7 +20,7 @@ Own the issue through a ready-for-review PR: verify the problem against current 
 
 Identify the exact repository, tracker, and issue before acting. Do not silently switch repositories because a number is missing. Use GitHub CLI/MCP or the connected Linear integration; say when an integration is unavailable. Read the root instructions, applicable module/package guides, and linked workflow contracts.
 
-Fetch remote state and freshly read issue bodies, the full comment history, linked PRs, acceptance criteria, and reproduction evidence. Search relevant Supermemory context as described below. Previous plans and recalled notes are historical claims; verify them against current code and owner decisions.
+Fetch remote state and freshly read issue bodies, the full comment history, linked PRs, acceptance criteria, and reproduction evidence. Search relevant project memory as described below. Previous plans and recalled notes are historical claims; verify them against current code and owner decisions.
 
 Inspect the default branch's implementation, tests, flags, migrations, and docs. Treat the ticket as a hypothesis: open/closed status, labels, and update timestamps do not establish whether the behavior is fixed. If already handled, show file/line or live evidence and propose the appropriate disposition instead of reimplementing it. Validate an empty search against a known match before concluding something is absent.
 
@@ -86,7 +86,7 @@ Hand **pr-ownership** the repository, issue/PR URLs, branch/base, worktree path,
 
 ## Optional project memory
 
-If a project memory service is configured, read [the project-memory reference](references/project-memory.md) when retrieving or saving durable context. Memory is optional: its absence must not block the issue workflow. Current repository instructions and owner decisions take precedence over recalled material.
+If the repository keeps project memory, in files or through a service, read [the project-memory reference](references/project-memory.md) when retrieving or saving durable context. Memory is optional: its absence must not block the issue workflow. Current repository instructions and owner decisions take precedence over recalled material.
 
 ## Report
 

@@ -4,7 +4,7 @@ I want a new AI-assisted project to start with a few things I can understand and
 
 That is why I am building VibeStartKit. It packages the setup and workflow I want around vibe coding, with tools readers can try and instructions they can inspect.
 
-My current work spans Claude Code, Codex, OpenCode and Cursor. I also use Kody, OpenRouter, Supermemory and a cloud stack that includes Blacksmith, Render, Vercel and Supabase. Those tools have different responsibilities. A useful starter should explain those responsibilities and let someone adopt the smallest useful combination.
+My current work spans Claude Code, Codex, OpenCode and Cursor. I also use Kody, OpenRouter and a cloud stack that includes Blacksmith, Render, Vercel and Supabase. Those tools have different responsibilities. A useful starter should explain those responsibilities and let someone adopt the smallest useful combination.
 
 ## Give the first session a concrete outcome
 
@@ -20,7 +20,7 @@ The project setup needs Node 24.11 or newer; the exercise needs Python 3.12 or n
 
 ## Separate the jobs the tools do
 
-A coding client is where the agent reads files and uses tools. A model/provider layer affects which model runs the task. A reviewer supplies findings to investigate. A memory service carries durable context. CI executes checks against a commit. Hosting and data services run the application after the code is ready.
+A coding client is where the agent reads files and uses tools. A model/provider layer affects which model runs the task. A reviewer supplies findings to investigate. The repository carries durable context. CI executes checks against a commit. Hosting and data services run the application after the code is ready.
 
 I find this separation useful when a result goes wrong. If a task stops halfway through, changing the model might be relevant. So might an ambiguous instruction, a missing permission, a broken command or a handoff that omitted the acceptance check.
 

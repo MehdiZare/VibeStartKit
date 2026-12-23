@@ -8,7 +8,9 @@ import {
   type Action,
   type ActionResult,
   applyPlan,
+  digest,
   exampleSpec,
+  jsonSchema,
   makePlan,
   parseSpec,
   type Runner,
@@ -89,6 +91,18 @@ test("the two presets contain their actual application boundaries", () => {
   );
   assert.ok(!web["supabase/config.toml"]?.includes("inbucket"));
 });
+test("specifications saved with the retired Supermemory choice stay usable when it was declined", () => {
+  const spec = exampleSpec();
+  const saved = (supermemory: boolean, servers: string[] = []) => ({
+    ...spec,
+    integrations: { openrouter: false, kody: false, supermemory, blacksmith: false },
+    mcp: { servers },
+  });
+  assert.deepEqual(parseSpec(saved(false)), spec);
+  assert.throws(() => parseSpec(saved(true)), SetupError);
+  assert.throws(() => parseSpec(saved(false, ["supermemory"])), SetupError);
+  assert.ok(!JSON.stringify(jsonSchema()).includes("supermemory"));
+});
 test("each selected agent receives the supported scope without duplicated project policy", async () => {
   const spec = exampleSpec();
   spec.agents = ["claude-code", "codex", "cursor", "opencode"];
@@ -119,6 +133,23 @@ test("planning is read-only and records exact versions and tool actions", async 
       ".git/hooks",
     ]);
     assert.equal(readPlan(JSON.parse(JSON.stringify(plan))).planId, plan.planId);
+  }));
+test("plans saved with the retired Supermemory choice still pass their digest check", async () =>
+  scratch(async (directory) => {
+    const { planId: _current, ...plan } = await planFor(directory);
+    const base = {
+      ...plan,
+      spec: {
+        ...plan.spec,
+        integrations: { openrouter: false, kody: false, supermemory: true, blacksmith: false },
+        mcp: { servers: ["supermemory"] },
+      },
+    };
+    const saved = { ...base, planId: digest(base) };
+    const read = readPlan(JSON.parse(JSON.stringify(saved)));
+    assert.equal(read.planId, saved.planId);
+    assert.deepEqual(read.spec, plan.spec);
+    assert.throws(() => readPlan({ ...saved, target: "/tmp/elsewhere" }), /plan changed/);
   }));
 test("changing a saved plan invalidates its digest", async () =>
   scratch(async (directory) => {

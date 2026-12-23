@@ -176,7 +176,7 @@ def parser() -> argparse.ArgumentParser:
     prompt = commands.add_parser("prompt", help="Print the guided LLM setup prompt; optionally scope it to a GitHub issue.")
     prompt.add_argument("--issue", type=issue_url)
     tools = commands.add_parser("tools", help="Show the prebuilt tool catalog and official setup documentation.")
-    tools.add_argument("--category", choices=("core", "agents", "review", "models", "memory", "cloud"))
+    tools.add_argument("--category", choices=("core", "agents", "review", "models", "cloud"))
     return result
 
 
